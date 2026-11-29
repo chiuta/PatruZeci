@@ -2,6 +2,14 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 3.9.0 — 2026-11-29
+
+- New: a direct link per use (`#u=ID` in the guide, `#f=ID` in the full list): opening an entry puts the anchor in the address bar, a page opened with the anchor shows that entry, back/forward and closing the sheet keep the address in step.
+- New: in every entry, “Copy link” (clipboard only on click, no network) and “PNG image”: a shareable card (title, risk level, description, note, illustration and the unofficial/not-professional-advice footer) drawn on the device with a canvas; shared with the system share sheet where files are supported, otherwise downloaded.
+- 6 new interface strings in the 8 languages (the non-Romanian ones are AI-assisted, not reviewed by native speakers).
+- Not changed: risk ratings and safety texts. The “Ce NU trebuie făcut” content already exists as the “Avoid” tab.
+- Tested: `tests/data.test.mjs`, `tests/app.test.mjs` and a new check of the deep link and image generation in Chromium; not tested on real phones or with the system share sheet.
+
 ## 3.8.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii

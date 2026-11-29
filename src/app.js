@@ -89,17 +89,92 @@ function openUse(id){
   const u=USES[id];if(!u)return;
   const rel=USES.filter(x=>x.c===u.c&&x.id!==u.id).slice(0,4);
   const note=u.n?`<div class="note ${u.r===2?'bad':''}"><b>${u.r===2?T('unrec'):T('caution')}</b>${esc(u.n)}</div>`:(u.r===2?`<div class="note bad"><b>${T('unrec')}</b>${esc(T('unrec_def'))}</div>`:'');
-  $('#sheet').innerHTML=`<div class="iw vis">${illust(u.s,u.p,u.t)}</div><div class="sb"><div class="mnav"><button class="btn" data-nav="-1" aria-label="${T('prev')}">‹</button><button class="btn" data-nav="1" aria-label="${T('next')}">›</button><button class="x" id="mx" aria-label="${T('close')}">✕</button></div><h2>${esc(u.t)}</h2><div class="tags">${riskTag(u.r)}${[...u.f].map(k=>`<span class="tag">${FUNCS[k]}</span>`).join('')}<span class="tag">${CATS[u.c][1]} ${CATS[u.c][0]}</span><span class="tag">${SRC[u.src]}</span></div><p>${esc(u.d)}</p>${note}${rel.length?`<div class="rel">${rel.map(x=>`<button class="chip" data-o="${x.id}">${esc(x.t)}</button>`).join('')}</div>`:''}<div class="rel"><button class="btn" data-fav="${u.id}">${favs.has(u.id)?T('favin'):T('favadd')}</button></div></div>`;
+  $('#sheet').innerHTML=`<div class="iw vis">${illust(u.s,u.p,u.t)}</div><div class="sb"><div class="mnav"><button class="btn" data-nav="-1" aria-label="${T('prev')}">‹</button><button class="btn" data-nav="1" aria-label="${T('next')}">›</button><button class="x" id="mx" aria-label="${T('close')}">✕</button></div><h2>${esc(u.t)}</h2><div class="tags">${riskTag(u.r)}${[...u.f].map(k=>`<span class="tag">${FUNCS[k]}</span>`).join('')}<span class="tag">${CATS[u.c][1]} ${CATS[u.c][0]}</span><span class="tag">${SRC[u.src]}</span></div><p>${esc(u.d)}</p>${note}${rel.length?`<div class="rel">${rel.map(x=>`<button class="chip" data-o="${x.id}">${esc(x.t)}</button>`).join('')}</div>`:''}<div class="rel"><button class="btn" data-fav="${u.id}">${favs.has(u.id)?T('favin'):T('favadd')}</button><button class="btn" data-act="link">${T('lnk')}</button><button class="btn" data-act="img">${T('img')}</button></div></div>`;
   $('#modal').classList.add('on');document.body.style.overflow='hidden';
   $('#modal').dataset.u=id;$('#modal').dataset.m='u';
-  $('#sheet').scrollTop=0;
+  $('#sheet').scrollTop=0;setHash('u',id);
 }
 function stepUse(dir){
   if($('#modal').dataset.m==='f')return stepFull(dir);
   const cur=+$('#modal').dataset.u;let list=curIds.includes(cur)?curIds:USES.map(u=>u.id);
   const i=list.indexOf(cur);openUse(list[(i+dir+list.length)%list.length]);
 }
-function closeModal(){document.body.style.overflow='';$('#modal').classList.remove('on');$('#sheet').innerHTML='';}
+function closeModal(){document.body.style.overflow='';$('#modal').classList.remove('on');$('#sheet').innerHTML='';setHash();}
+/* ---- ancore per utilizare (#u=ID ghid, #f=ID listă completă), link copiat local, imagine PNG generată local ---- */
+function setHash(k,id){
+  try{const h=k?'#'+k+'='+id:'';if(location.hash===h||(!h&&!location.hash))return;
+    history.replaceState(null,'',location.pathname+location.search+h);}catch(e){}
+}
+function openFromHash(){
+  const m=/^#([uf])=(\d+)$/.exec(location.hash||'');
+  if(!m){if($('#modal').classList.contains('on')&&!location.hash)closeModal();return;}
+  const id=+m[2];
+  if(m[1]==='u'&&USES[id]&&!($('#modal').dataset.m==='u'&&+$('#modal').dataset.u===id&&$('#modal').classList.contains('on')))openUse(id);
+  else if(m[1]==='f'&&FULL[id]&&!($('#modal').dataset.m==='f'&&+$('#modal').dataset.u===id&&$('#modal').classList.contains('on')))openFull(id);
+}
+function curEntry(){
+  const m=$('#modal'),id=+m.dataset.u;
+  if(m.dataset.m==='f'){const x=FULL[id];if(!x)return null;
+    const sc=FSC[x[2]];const wp=sc[0]==='warn'?FWARN[sc[1]]:'';
+    return{k:'f',id,t:x[1],d:'',r:x[4],n:x[5]||(x[4]===2?(wp||T('unrec_def')):(x[4]===1?T('caution_def'):'')),sc:sc[0],sp:sc[1]};}
+  const u=USES[id];if(!u)return null;
+  return{k:'u',id,t:u.t,d:u.d,r:u.r,n:u.n||(u.r===2?T('unrec_def'):''),sc:u.s,sp:u.p};
+}
+function entryLink(e){return location.href.split('#')[0]+'#'+e.k+'='+e.id;}
+function toast(msg){
+  let t=document.getElementById('ptoast');
+  if(!t){t=document.createElement('div');t.id='ptoast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');
+    t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#183044;color:#e8f1f6;border:1px solid #2dd4e6;border-radius:12px;padding:10px 16px;z-index:99999;max-width:90vw';document.body.appendChild(t);}
+  t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2500);
+}
+function copyLink(){
+  const e=curEntry();if(!e)return;const url=entryLink(e);
+  const fb=()=>{try{const ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?T('lnkok'):url);}catch(x){toast(url);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast(T('lnkok')),fb);else fb();
+}
+function wrapLines(g,text,w){
+  const out=[];String(text||'').split('\n').forEach(par=>{let line='';par.split(/\s+/).forEach(wd=>{
+    const t=line?line+' '+wd:wd;if(g.measureText(t).width<=w||!line)line=t;else{out.push(line);line=wd;}});out.push(line);});
+  return out;
+}
+function makeImage(){
+  const e=curEntry();if(!e)return;
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#0b131b';g.fillRect(0,0,W,H);g.fillStyle='#122030';g.fillRect(40,40,W-80,H-80);
+  g.strokeStyle='#244058';g.lineWidth=3;g.strokeRect(40,40,W-80,H-80);
+  const font='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  const rc=['#22b573','#f5a524','#ef5a4c'][e.r]||'#91a7b8';
+  const draw=(img)=>{
+    let y=80;
+    if(img){g.fillStyle='#183044';g.fillRect(80,y,W-160,500);const ar=img.width/img.height||1.6;let iw=W-160,ih=iw/ar;if(ih>500){ih=500;iw=ih*ar;}g.drawImage(img,(W-iw)/2,y+(500-ih)/2,iw,ih);}
+    y+=img?560:20;
+    g.textBaseline='top';g.fillStyle='#e8f1f6';g.font='700 56px '+font;
+    wrapLines(g,e.t,W-160).slice(0,3).forEach(l=>{g.fillText(l,80,y);y+=66;});
+    y+=10;g.fillStyle=rc;g.font='700 34px '+font;g.fillText('● '+(RISK[e.r]||''),80,y);y+=60;
+    g.fillStyle='#c9d8e3';g.font='400 34px '+font;
+    if(e.d){const ls=wrapLines(g,e.d,W-160);const room=Math.floor((H-y-300)/46);ls.slice(0,Math.max(3,room)).forEach(l=>{g.fillText(l,80,y);y+=46;});y+=14;}
+    if(e.n){g.fillStyle=e.r===2?'#ef5a4c':'#f5a524';g.font='600 32px '+font;
+      wrapLines(g,e.n,W-160).slice(0,Math.max(2,Math.floor((H-y-150)/42))).forEach(l=>{g.fillText(l,80,y);y+=42;});}
+    g.fillStyle='#91a7b8';g.font='400 26px '+font;
+    wrapLines(g,T('img_foot'),W-160).slice(0,2).forEach((l,i)=>g.fillText(l,80,H-130+i*34));
+    const name='patruzeci-'+e.k+e.id+'.png';
+    const done=(blob)=>{
+      if(!blob){toast(T('imgerr'));return;}
+      try{const f=new File([blob],name,{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f],title:e.t}).catch(()=>{});return;}}catch(x){}
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+      setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);toast(T('imgok'));
+    };
+    try{c.toBlob(done,'image/png');}catch(x){toast(T('imgerr'));}
+  };
+  // ilustrația SVG a intrării, desenată prin data: URL (fără rețea)
+  const svgEl=document.querySelector('#sheet svg.ill');
+  if(!svgEl){draw(null);return;}
+  const img=new Image();let fired=false;const go=(im)=>{if(fired)return;fired=true;draw(im);};
+  img.onload=()=>go(img);img.onerror=()=>go(null);
+  try{const x=new XMLSerializer().serializeToString(svgEl);
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.indexOf('xmlns=')<0?x.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'):x);}catch(x){go(null);}
+}
 function toggleFav(id){
   if(favs.has(id))favs.delete(id);else favs.add(id);saveFavs();
   const b=document.querySelector(`.fav[data-f="${id}"]`);if(b)b.textContent=favs.has(id)?'★':'☆';
@@ -160,9 +235,9 @@ function fRender(){
 function openFull(i){
   const x=FULL[i];if(!x)return;const sc=FSC[x[2]];const wp=sc[0]==='warn'?FWARN[sc[1]]:'';
   const note=x[5]?`<div class="note ${x[4]===2?'bad':''}"><b>${x[4]===2?T('unrec'):T('caution')}</b>${esc(x[5])}</div>`:x[4]===2?`<div class="note bad"><b>${T('unrec')}</b>${esc(wp||T('unrec_def'))}</div>`:(x[4]===1?`<div class="note"><b>${T('caution')}</b>${esc(T('caution_def'))}</div>`:'');
-  $('#sheet').innerHTML=`<div class="iw vis">${illust(sc[0],sc[1],x[1])}</div><div class="sb"><div class="mnav"><button class="btn" data-nav="-1" aria-label="${T('prev')}">‹</button><button class="btn" data-nav="1" aria-label="${T('next')}">›</button><button class="x" id="mx" aria-label="${T('close')}">✕</button></div><h2>${esc(x[1])}</h2><div class="tags">${riskTag(x[4])}${[...x[3]].map(k=>`<span class="tag">${FUNCS[k]}</span>`).join('')}<span class="tag">${FSEC[x[0]][1]} ${FSEC[x[0]][0]}</span><span class="tag">${esc(T('nr',{i:i+1,n:FULL.length}))}</span></div>${note}<p style="color:var(--mut);font-size:13px">${x[0]===6?T('note_web'):T('note_user')}${T('common')}</p></div>`;
+  $('#sheet').innerHTML=`<div class="iw vis">${illust(sc[0],sc[1],x[1])}</div><div class="sb"><div class="mnav"><button class="btn" data-nav="-1" aria-label="${T('prev')}">‹</button><button class="btn" data-nav="1" aria-label="${T('next')}">›</button><button class="x" id="mx" aria-label="${T('close')}">✕</button></div><h2>${esc(x[1])}</h2><div class="tags">${riskTag(x[4])}${[...x[3]].map(k=>`<span class="tag">${FUNCS[k]}</span>`).join('')}<span class="tag">${FSEC[x[0]][1]} ${FSEC[x[0]][0]}</span><span class="tag">${esc(T('nr',{i:i+1,n:FULL.length}))}</span></div>${note}<p style="color:var(--mut);font-size:13px">${x[0]===6?T('note_web'):T('note_user')}${T('common')}</p><div class="rel"><button class="btn" data-act="link">${T('lnk')}</button><button class="btn" data-act="img">${T('img')}</button></div></div>`;
   $('#modal').classList.add('on');document.body.style.overflow='hidden';
-  $('#modal').dataset.u=i;$('#modal').dataset.m='f';$('#sheet').scrollTop=0;
+  $('#modal').dataset.u=i;$('#modal').dataset.m='f';$('#sheet').scrollTop=0;setHash('f',i);
 }
 function stepFull(dir){
   const cur=+$('#modal').dataset.u;const l=fList.includes(cur)?fList:FULL.map((_,i)=>i);
@@ -238,6 +313,7 @@ function init(){
   $('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.card');if(c&&c.dataset.i!==undefined){e.preventDefault();openUse(+c.dataset.i);}}});
   $('#modal').addEventListener('click',e=>{
     if(e.target.id==='modal'||e.target.id==='mx'){closeModal();return;}
+    const ac=e.target.closest('[data-act]');if(ac){if(ac.dataset.act==='link')copyLink();else makeImage();return;}
     const nv=e.target.closest('[data-nav]');if(nv){stepUse(+nv.dataset.nav);return;}
     const o=e.target.closest('[data-o]');if(o){openUse(+o.dataset.o);return;}
     const f=e.target.closest('[data-fav]');if(f){const id=+f.dataset.fav;toggleFav(id);f.textContent=favs.has(id)?T('favin'):T('favadd');}
@@ -250,3 +326,5 @@ function init(){
   document.body.addEventListener('keydown',()=>{},{passive:true});
 }
 init();
+window.addEventListener('hashchange',openFromHash);
+openFromHash();

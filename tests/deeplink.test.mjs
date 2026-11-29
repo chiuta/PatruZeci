@@ -1,0 +1,34 @@
+// Test: ancore per utilizare (#u=ID / #f=ID), „Copiază linkul”, imagine PNG generată local. Rulare: PW_ROOT=<node_modules> node tests/deeplink.test.mjs
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import {createRequire} from "node:module";
+const require = createRequire(process.env.PW_ROOT || import.meta.url);
+const {chromium} = require("playwright");
+const FILE = "file://" + path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "index.html");
+let ok = 0, bad = 0;
+const check = (n, c, x) => { if (c) { ok++; console.log("  ok   " + n); } else { bad++; console.log("  FAIL " + n + (x !== undefined ? "  -> " + JSON.stringify(x) : "")); } };
+const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"]});
+const net = [], errs = [];
+const ctx = await b.newContext({viewport: {width: 1100, height: 800}, serviceWorkers: "block", acceptDownloads: true});
+await ctx.route(/^https?:/, (r) => { net.push(r.request().url()); r.abort(); });
+const p = await ctx.newPage();
+p.on("pageerror", (e) => errs.push(e.message));
+await p.goto(FILE + "#u=3"); await p.waitForTimeout(900);
+check("#u=3 deschide fișa 3", await p.evaluate(() => document.querySelector("#modal").classList.contains("on") && document.querySelector("#modal").dataset.m === "u" && document.querySelector("#modal").dataset.u === "3"));
+await p.keyboard.press("ArrowRight"); await p.waitForTimeout(200);
+check("navigarea actualizează ancora", /#u=\d+$/.test(await p.evaluate(() => location.hash)) && (await p.evaluate(() => location.hash)) !== "#u=3");
+await p.keyboard.press("Escape"); await p.waitForTimeout(200);
+check("închiderea șterge ancora", (await p.evaluate(() => location.hash)) === "");
+await p.evaluate(() => { location.hash = "#f=5"; }); await p.waitForTimeout(300);
+check("hashchange #f=5 deschide lista completă", await p.evaluate(() => document.querySelector("#modal").dataset.m === "f" && document.querySelector("#modal").dataset.u === "5"));
+for (const bad_ of ["#u=999999", "#u=abc", "#x=1", "#u=-1"]) { await p.evaluate((h) => { location.hash = h; }, bad_); await p.waitForTimeout(150); }
+check("ancore invalide ignorate fără erori", errs.length === 0, errs);
+await p.evaluate(() => { location.hash = "#u=2"; }); await p.waitForTimeout(300);
+const [dl] = await Promise.all([p.waitForEvent("download", {timeout: 8000}), p.click('[data-act="img"]')]);
+const f = await dl.path(); const fs = await import("node:fs"); const buf = fs.readFileSync(f);
+check("imagine PNG descărcată (semnătură PNG, >5 KB)", buf.slice(1, 4).toString() === "PNG" && buf.length > 5000, buf.length);
+await p.click('[data-act="link"]'); await p.waitForTimeout(300);
+check("link copiat: mesaj afișat", (await p.evaluate(() => (document.getElementById("ptoast") || {}).textContent || "")).length > 0);
+check("fără cereri de rețea", net.length === 0, net);
+check("fără erori JS", errs.length === 0, errs);
+await b.close(); console.log(ok + " ok, " + bad + " FAIL"); process.exit(bad ? 1 : 0);
