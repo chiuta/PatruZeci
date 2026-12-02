@@ -70,7 +70,7 @@ Aplicação não oficial e independente. WD-40 é uma marca registada da WD-40 C
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
+[Apache-2.0](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Apoio
 

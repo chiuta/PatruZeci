@@ -70,7 +70,7 @@ Unofficial, independent app. WD-40 is a registered trademark of WD-40 Company; t
 
 ## License
 
-[MIT](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
+[Apache-2.0](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Support
 

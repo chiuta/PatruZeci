@@ -70,7 +70,7 @@ Inoffizielle, unabhängige App. WD-40 ist eine eingetragene Marke der WD-40 Comp
 
 ## Lizenz
 
-[MIT](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
+[Apache-2.0](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Unterstützung
 
