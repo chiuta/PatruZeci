@@ -10,8 +10,8 @@ app.json belongs to the kit: after changing VERSION run
     python3 tools/build.py && node fff-kit/build.mjs release . --bump none --lax
 (this script only warns when app.json disagrees with VERSION)."""
 import pathlib, re, hashlib, base64, json
-VERSION = '3.8.3'
-UPDATED = '2026-11-20'
+VERSION = '3.8.4'
+UPDATED = '2026-11-30'
 root = pathlib.Path(__file__).resolve().parent.parent
 d = root / 'src'
 css = (d / 'style.css').read_text(encoding='utf-8')
@@ -37,7 +37,7 @@ shared_html = ''.join(m.group(0) for m in re.finditer(r'<script id="fff-mod-[a-z
 body_html = f'''
 {shell}
 <script>{main}</script>
-<script>{sw}</script>{shared_html}</body></html>'''
+<script>{sw}</script></body></html>'''
 head_tail = f'''<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b131b">
 <title>PATRUZECI — WD-40</title>
@@ -49,7 +49,8 @@ head_tail = f'''<meta name="viewport" content="width=device-width,initial-scale=
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>{css}</style></head><body>'''
 # CSP: hash of every executable inline script (classic or module; JSON data blocks excluded), in document order.
-parts = [kit_html, info_html, head_tail, body_html]
+# inject-shared.mjs puts the shared fff-mod-* modules right after the fff-info block (before the CSP meta); keep them there.
+parts = [kit_html, info_html, shared_html, head_tail, body_html]
 scripts = []
 for m in re.finditer(r'<script([^>]*)>(.*?)</script>', ''.join(parts), re.S):
     t = re.search(r'type\s*=\s*["\']?([^"\'\s>]+)', m.group(1))
@@ -57,9 +58,9 @@ for m in re.finditer(r'<script([^>]*)>(.*?)</script>', ''.join(parts), re.S):
     scripts.append(h(m.group(2)))
 csp = ("default-src 'none'; script-src " + ' '.join(scripts) +
        "; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; "
-       "base-uri 'none'; form-action 'none'; manifest-src 'self'")
+       "base-uri 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests")
 html = (f'<!doctype html>\n<html lang="ro"{hash_attr}><head><meta charset="utf-8">\n'
-        f'{kit_html}{info_html}<meta http-equiv="Content-Security-Policy" content="{csp}">\n{head_tail}{body_html}')
+        f'{kit_html}{info_html}{shared_html}<meta http-equiv="Content-Security-Policy" content="{csp}">\n{head_tail}{body_html}')
 out = root / 'index.html'
 out.write_text(html, encoding='utf-8')
 try:
