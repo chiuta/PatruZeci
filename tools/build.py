@@ -10,8 +10,8 @@ app.json belongs to the kit: after changing VERSION run
     python3 tools/build.py && node fff-kit/build.mjs release . --bump none --lax
 (this script only warns when app.json disagrees with VERSION)."""
 import pathlib, re, hashlib, base64, json
-VERSION = '3.8.4'
-UPDATED = '2026-11-30'
+VERSION = '3.8.5'
+UPDATED = '2026-12-13'
 root = pathlib.Path(__file__).resolve().parent.parent
 d = root / 'src'
 css = (d / 'style.css').read_text(encoding='utf-8')
@@ -41,7 +41,20 @@ body_html = f'''
 head_tail = f'''<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b131b">
 <title>PATRUZECI — WD-40</title>
-<meta name="description" content="Offline, illustrated and animated atlas of WD-40 uses. Unofficial. RO EN FR IT ES PT DE HU.">
+<meta name="description" content="PATRUZECI: atlas offline, ilustrat și animat, al utilizărilor WD-40. Aplicație neoficială, într-un singur fișier HTML, în opt limbi, fără cont și fără urmărire.">
+<link rel="canonical" href="https://patruzeci.chiuta.ro/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PATRUZECI — WD-40">
+<meta property="og:description" content="PATRUZECI: atlas offline, ilustrat și animat, al utilizărilor WD-40. Aplicație neoficială, într-un singur fișier HTML, în opt limbi, fără cont și fără urmărire.">
+<meta property="og:url" content="https://patruzeci.chiuta.ro/">
+<meta property="og:site_name" content="PATRUZECI">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:image" content="https://patruzeci.chiuta.ro/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"PATRUZECI","description":"PATRUZECI: atlas offline, ilustrat și animat, al utilizărilor WD-40. Aplicație neoficială, într-un singur fișier HTML, în opt limbi, fără cont și fără urmărire.","url":"https://patruzeci.chiuta.ro/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["ro","en","fr","it","es","pt","de","hu"],"isAccessibleForFree":true,"offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"license":"https://github.com/chiuta/PatruZeci/blob/main/LICENSE","author":{{"@type":"Person","name":"Alexandru-Ionuț Chiuță","alternateName":"Alexio","url":"https://chiuta.ro/"}},"image":"https://patruzeci.chiuta.ro/icon-512.png"}}</script>
 <meta name="application-version" content="{VERSION}">
 <meta name="last-updated" content="{UPDATED}">
 <link rel="manifest" href="manifest.webmanifest">

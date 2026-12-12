@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://patruzeci.chiuta.ro/sitemap.xml

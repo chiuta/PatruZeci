@@ -2,9 +2,9 @@
   "schema": 1,
   "slug": "patruzeci",
   "name": "PATRUZECI — WD-40",
-  "version": "3.8.4",
-  "updated": "2026-11-30",
-  "description": "Offline, illustrated and animated atlas of WD-40 uses. Unofficial. RO EN FR IT ES PT DE HU.",
+  "version": "3.8.5",
+  "updated": "2026-12-13",
+  "description": "PATRUZECI: atlas offline, ilustrat și animat, al utilizărilor WD-40. Aplicație neoficială, într-un singur fișier HTML, în opt limbi, fără cont și fără urmărire.",
   "egress": [],
   "permissions": [
     "serviceWorker",
@@ -15,8 +15,8 @@
     "patruzeci-fav",
     "patruzeci-lang"
   ],
-  "sizeBytes": 1629364,
-  "sha256": "7c09f96710f0b152ad7b60f0b51e52d0bbeec454aa642415ec9e11ab50d50b86",
+  "sizeBytes": 1631191,
+  "sha256": "986b28ea20edf6eadb21b8f2ce8ef9dcb6b2b33dc59a5842dad173af18aa40e3",
   "csp": {
     "present": true,
     "directives": {

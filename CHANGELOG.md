@@ -2,6 +2,12 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 3.8.5 — 2026-12-13
+
+- Reparat: tools/build.py reproduce din nou pagina comisă (verificarea din pages.yml pica, deci site-ul nu se mai publica).
+- CI: acțiunile din pages.yml sunt fixate pe SHA.
+- SEO: descriere în română (110–160 de caractere), adresă canonică, Open Graph și Twitter, JSON-LD, robots.txt și sitemap.xml (copiate și în artefactul Pages).
+
 ## 3.8.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
