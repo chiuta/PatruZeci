@@ -7,6 +7,7 @@
   "description": "PATRUZECI: atlas offline, ilustrat și animat, al utilizărilor WD-40. Aplicație neoficială, într-un singur fișier HTML, în opt limbi, fără cont și fără urmărire.",
   "egress": [],
   "permissions": [
+    "clipboard",
     "serviceWorker",
     "localStorage",
     "WebGL"
@@ -15,8 +16,8 @@
     "patruzeci-fav",
     "patruzeci-lang"
   ],
-  "sizeBytes": 1631191,
-  "sha256": "986b28ea20edf6eadb21b8f2ce8ef9dcb6b2b33dc59a5842dad173af18aa40e3",
+  "sizeBytes": 1632798,
+  "sha256": "db27c6831bab103dce89913ca662dfe492d66b8789dcf5e23270d6032a1d406c",
   "csp": {
     "present": true,
     "directives": {
@@ -60,7 +61,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",

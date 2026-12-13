@@ -2,6 +2,10 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## Nepublicat
+
+- Nou: butonul „Copiază lista” (în toate cele 8 limbi) apare când există favorite și copiază titlurile lor în clipboard; favoritele corupte din `localStorage` (alt tip decât listă de numere întregi) sunt ignorate. Test nou `tests/fav-copy.test.mjs`.
+
 ## 3.8.5 — 2026-12-13
 
 - Reparat: tools/build.py reproduce din nou pagina comisă (verificarea din pages.yml pica, deci site-ul nu se mai publica).
