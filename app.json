@@ -15,8 +15,8 @@
     "patruzeci-fav",
     "patruzeci-lang"
   ],
-  "sizeBytes": 1631191,
-  "sha256": "986b28ea20edf6eadb21b8f2ce8ef9dcb6b2b33dc59a5842dad173af18aa40e3",
+  "sizeBytes": 1660594,
+  "sha256": "16ef0e9c71714b5260ab1ba86bddd66e226b89807ce2fad50dc1de2e56ed0f80",
   "csp": {
     "present": true,
     "directives": {
@@ -56,18 +56,31 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 53,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
