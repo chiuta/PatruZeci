@@ -15,13 +15,13 @@
     "patruzeci-fav",
     "patruzeci-lang"
   ],
-  "sizeBytes": 1662209,
-  "sha256": "50a51afbd44e0596dfbf051c4c1afc9187099f18ef918d803b0547efd4d4d1c1",
+  "sizeBytes": 1664647,
+  "sha256": "2a849a0418a1100991dfe15eaa611d9d59c427a9b76d385558de9ad4549bcde9",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×6",
+      "script-src": "sha256×7",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data:",
       "worker-src": "'self'",
