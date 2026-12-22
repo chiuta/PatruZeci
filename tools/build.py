@@ -34,10 +34,12 @@ info_html = carry(r'<!--fff:info:start-->.*?<!--fff:info:end-->\n?')
 if kit_html and not kit_html.endswith('\n'): kit_html += '\n'
 hash_attr = (re.search(r'<html lang="ro"((?: data-fff-hash="[0-9a-f]*")?)', prev) or [None, ''])[1]
 shared_html = ''.join(m.group(0) for m in re.finditer(r'<script id="fff-mod-[a-z0-9-]+">[\s\S]*?</script>\n?', prev))
+# Update notice (added to the page after the first build): carried over verbatim, like the blocks above.
+upd_html = carry(r'<script id="fff-upd">.*?</script>\n?')
 body_html = f'''
 {shell}
 <script>{main}</script>
-<script>{sw}</script></body></html>'''
+<script>{sw}</script>{upd_html}</body></html>'''
 head_tail = f'''<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b131b">
 <title>PATRUZECI — WD-40</title>
