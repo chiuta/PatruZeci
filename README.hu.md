@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 3.8.5 · **Utolsó frissítés:** 2026-12-13
+**Verzió:** 3.9.0 · **Utolsó frissítés:** 2026-12-26
 
 **Állapot:** stabil · **Offline:** teljes (működik `file://`-ról, hálózat nélkül)
 
