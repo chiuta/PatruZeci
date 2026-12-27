@@ -10,8 +10,8 @@ app.json belongs to the kit: after changing VERSION run
     python3 tools/build.py && node fff-kit/build.mjs release . --bump none --lax
 (this script only warns when app.json disagrees with VERSION)."""
 import pathlib, re, hashlib, base64, json
-VERSION = '3.9.0'
-UPDATED = '2026-12-26'
+VERSION = '3.9.1'
+UPDATED = '2026-12-27'
 root = pathlib.Path(__file__).resolve().parent.parent
 d = root / 'src'
 css = (d / 'style.css').read_text(encoding='utf-8')
