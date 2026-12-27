@@ -33,7 +33,7 @@ A PATRUZECI egyetlen fájlból álló, offline webalkalmazás (`index.html`, sze
 - **8 nyelv** — a teljes felület (fülek, szűrők, kategóriák, biztonsági megjegyzések, súgószövegek) English, Română, Français, Italiano, Español, Português, Deutsch és Magyar nyelven, a böngésző nyelve vagy a fejléc választója szerint.
 - **Teljes lista** — a hivatalos „2000+ uses” lista mind az 1993 felhasználása, mind a 8 nyelven, kereséssel és szűréssel a hat hivatalos szakasz és a funkció szerint, végtelen görgetéssel. Plusz egy 🌐 szakasz 25 további felhasználással, mítosszal és figyelmeztetéssel friss webes cikkekből.
 - **Animációk** — 157 jelenetváltozat (zsanér, csavar, lánc, folt, rozsda, cipzár, kerék, csiga…): az útmutató kártyáihoz kézzel választva, a teljes listához szabályokkal párosítva. Képernyőn kívül szünetelnek, és az „Animációk: kikapcsolva” beállításra vagy a rendszer csökkentett mozgás kérésére leállnak.
-- **Először a biztonság** — 147 felhasználás „nem ajánlott” jelölést kapott (fékek, biztonsági övek, élelmiszerrel érintkezés, főző- és fűtőkészülékek, bőr és állatok, orvosi eszközök, bakelitlemezek…), 351 pedig „óvatosan”, mindegyik magyarázattal.
+- **Először a biztonság** — 160 felhasználás „nem ajánlott” jelölést kapott (fékek, biztonsági övek, élelmiszerrel érintkezés, főző- és fűtőkészülékek, bőr és állatok, orvosi eszközök, bakelitlemezek…), 356 pedig „óvatosan”, mindegyik magyarázattal.
 - **Reszponzív** — telefon (alsó fülsáv, alsó panel, húzás), táblagép, asztali gép (kétoszlopos részletek, nyílbillentyűk), a képernyő biztonságos területeit tiszteletben tartva.
 - **Fülek** — Hogyan működik, A WD-40 termékcsalád, Kerülendő, Források.
 - **Privát** — a kedvencek a böngésző helyi tárolójában maradnak; semmi nem kerül sehová elküldésre.

@@ -33,7 +33,7 @@ PATRUZECI is a single-file, offline web app (`index.html`, no server, no account
 - **8 languages** — the whole interface (tabs, filters, categories, safety notes, help texts) in English, Română, Français, Italiano, Español, Português, Deutsch and Magyar, picked from the browser language or the selector in the header.
 - **Full list** — all 1993 uses from the official “2000+ uses” list, in all 8 languages, searchable and filterable by the six official sections and by function, with infinite scroll. Plus a 🌐 section with 25 extra uses, myths and warnings from recent web articles.
 - **Animations** — 157 scene variants (hinge, bolt, chain, stain, rust, zipper, wheel, pulley…): set by hand for the guide cards and matched by rules for the full list. They pause when off-screen and stop with “Animations: off” or when the system asks for reduced motion.
-- **Safety first** — 147 uses are marked “not recommended” (brakes, seat belts, food contact, cooking and heating appliances, skin and animals, medical devices, vinyl records…) and 351 “use caution”, each with an explanation.
+- **Safety first** — 160 uses are marked “not recommended” (brakes, seat belts, food contact, cooking and heating appliances, skin and animals, medical devices, vinyl records…) and 356 “use caution”, each with an explanation.
 - **Responsive** — phone (bottom tab bar, bottom-sheet details, swipe), tablet, desktop (two-column details, arrow keys), safe-area aware.
 - **Tabs** — How it works, Range of WD-40 products, What to avoid, Sources.
 - **Private** — favourites are kept in the browser’s local storage; nothing is sent anywhere.
